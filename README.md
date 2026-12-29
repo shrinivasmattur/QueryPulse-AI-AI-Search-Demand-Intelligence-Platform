@@ -1,5 +1,9 @@
 # QueryPulse AI — AI Search Demand Intelligence Platform
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit%20Cloud-1d6f72?style=for-the-badge)](https://querypulse-ai-ai-search-demand-intelligence-platformgit-rhekh8.streamlit.app/)
+
+**Live Interactive Dashboard:** https://querypulse-ai-ai-search-demand-intelligence-platformgit-rhekh8.streamlit.app/
+
 **AI Query Intelligence – India's AI Search Demand Estimator**  
 An explainable, domain-agnostic system to estimate deduplicated monthly AI query-intent demand across **ChatGPT**, **Google Gemini**, and **Perplexity** in India—built as a product architecture & analytics solution for **Wakefit**.
 

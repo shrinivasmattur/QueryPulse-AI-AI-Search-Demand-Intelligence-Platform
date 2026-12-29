@@ -47,20 +47,26 @@
     font-weight: 600;
     cursor: pointer;
   }
+  @page {
+    size: A4;
+    margin: 0;
+  }
   .page {
     width: 210mm;
-    min-height: 297mm;
+    height: 297mm;
     margin: 0 auto 20px auto;
     background: #fff;
-    padding: 15mm 16mm 14mm 16mm;
+    padding: 10mm 13mm 9mm 13mm;
     box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
     border-radius: 4px;
-    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
   }
   .header-band {
-    border-bottom: 3px solid var(--accent);
-    padding-bottom: 10px;
-    margin-bottom: 12px;
+    border-bottom: 2.5px solid var(--accent);
+    padding-bottom: 7px;
+    margin-bottom: 8px;
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
@@ -69,106 +75,110 @@
   .kicker {
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    font-size: 7.8pt;
+    font-size: 7.2pt;
     font-weight: 700;
     color: var(--accent);
-    margin-bottom: 3px;
+    margin-bottom: 2px;
   }
   h1 {
     margin: 0;
-    font-size: 18.5pt;
+    font-size: 16.5pt;
     color: var(--brand);
-    line-height: 1.15;
+    line-height: 1.12;
   }
   .subtitle {
-    margin: 4px 0 0 0;
-    font-size: 9.8pt;
+    margin: 2px 0 0 0;
+    font-size: 8.8pt;
     color: var(--muted);
   }
   .meta-badge {
     text-align: right;
-    font-size: 8.2pt;
+    font-size: 7.8pt;
     color: var(--muted);
     white-space: nowrap;
+    line-height: 1.35;
   }
   .notice {
     background: var(--accent-soft);
     border-left: 3.5px solid var(--accent);
-    padding: 7px 11px;
-    font-size: 8.7pt;
+    padding: 5.5px 9px;
+    font-size: 7.9pt;
     border-radius: 0 4px 4px 0;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
+    line-height: 1.32;
   }
   h2 {
-    font-size: 11.8pt;
+    font-size: 10.6pt;
     color: var(--brand);
-    margin: 13px 0 6px 0;
+    margin: 9px 0 4px 0;
     border-bottom: 1px solid var(--border);
-    padding-bottom: 3px;
+    padding-bottom: 2px;
   }
-  p { margin: 0 0 6px 0; font-size: 9.2pt; }
-  ul { margin: 4px 0 8px 0; padding-left: 17px; font-size: 9.1pt; }
-  li { margin-bottom: 3px; }
+  p { margin: 0 0 4.5px 0; font-size: 8.3pt; line-height: 1.34; }
+  ul { margin: 3px 0 5px 0; padding-left: 15px; font-size: 8.1pt; line-height: 1.34; }
+  li { margin-bottom: 2.5px; }
   .kpi-row {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin: 10px 0 12px 0;
+    gap: 7px;
+    margin: 6px 0 9px 0;
   }
   .kpi {
     background: var(--teal-soft);
     border: 1px solid #cce3e4;
-    border-radius: 6px;
-    padding: 8px 9px;
+    border-radius: 5px;
+    padding: 6px 8px;
   }
-  .kpi .num { font-size: 13.5pt; font-weight: 800; color: var(--teal); line-height: 1.1; }
-  .kpi .lbl { font-size: 7.4pt; color: var(--muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi .num { font-size: 12.2pt; font-weight: 800; color: var(--teal); line-height: 1.1; }
+  .kpi .lbl { font-size: 6.9pt; color: var(--muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.03em; }
   .arch-flow {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
-    margin: 8px 0 10px 0;
+    gap: 5px;
+    margin: 5px 0 6px 0;
   }
   .arch-box {
     flex: 1;
     border: 1px solid var(--border);
-    border-top: 3px solid var(--brand);
-    border-radius: 5px;
-    padding: 6px 7px;
+    border-top: 2.5px solid var(--brand);
+    border-radius: 4px;
+    padding: 5px 5px;
     text-align: center;
-    font-size: 7.9pt;
+    font-size: 7.3pt;
     background: #fafbfc;
+    line-height: 1.25;
   }
-  .arch-box strong { display: block; color: var(--brand); margin-bottom: 2px; font-size: 8pt; }
-  .arch-arrow { font-weight: 700; color: var(--accent); font-size: 11pt; }
+  .arch-box strong { display: block; color: var(--brand); margin-bottom: 1px; font-size: 7.5pt; }
+  .arch-arrow { font-weight: 700; color: var(--accent); font-size: 10pt; }
   .formula-box {
     background: #f8f9fb;
     border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 9px 12px;
+    border-radius: 5px;
+    padding: 6px 10px;
     text-align: center;
     font-family: "Cambria Math", Georgia, serif;
-    font-size: 11.2pt;
+    font-size: 10.6pt;
     color: var(--brand);
-    margin: 7px 0 9px 0;
+    margin: 4px 0 6px 0;
   }
   table {
     width: 100%;
     border-collapse: collapse;
-    margin: 6px 0 9px 0;
-    font-size: 8.3pt;
+    margin: 4px 0 6px 0;
+    font-size: 7.7pt;
+    line-height: 1.28;
   }
   th {
     background: var(--brand);
     color: #fff;
     text-align: left;
-    padding: 5.5px 7px;
+    padding: 4.2px 6px;
     font-weight: 600;
   }
   td {
     border-bottom: 1px solid var(--border);
-    padding: 5px 7px;
+    padding: 3.8px 6px;
     vertical-align: top;
   }
   tr:nth-child(even) td { background: #f9fafb; }
@@ -179,34 +189,32 @@
   }
   .num-col { text-align: right; white-space: nowrap; }
   .bar-wrap { display: flex; align-items: center; gap: 6px; }
-  .bar { height: 10px; background: var(--accent); border-radius: 3px; }
+  .bar { height: 9px; background: var(--accent); border-radius: 3px; }
   .bar.teal { background: var(--teal); }
   .pill {
     display: inline-block;
-    padding: 1.5px 6px;
+    padding: 1px 5px;
     border-radius: 10px;
-    font-size: 7.4pt;
+    font-size: 6.9pt;
     font-weight: 600;
   }
   .pill-high { background: #e3f5ec; color: #176b3a; }
   .pill-mh { background: #e8f1fa; color: #1a5490; }
   .pill-med { background: #fff3db; color: #8a5a00; }
-  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 6px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 4px; }
   .card {
     border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 8px 10px;
+    border-radius: 5px;
+    padding: 6px 9px;
     background: #fbfcfd;
   }
-  .card h3 { margin: 0 0 4px 0; font-size: 9.2pt; color: var(--brand); }
+  .card h3 { margin: 0 0 3px 0; font-size: 8.3pt; color: var(--brand); }
+  .card p { font-size: 7.7pt; margin: 0; line-height: 1.3; }
   .footer {
-    position: absolute;
-    bottom: 9mm;
-    left: 16mm;
-    right: 16mm;
+    margin-top: auto;
     display: flex;
     justify-content: space-between;
-    font-size: 7.5pt;
+    font-size: 7.2pt;
     color: var(--muted);
     border-top: 1px solid var(--border);
     padding-top: 4px;
@@ -218,11 +226,12 @@
       margin: 0;
       box-shadow: none;
       border-radius: 0;
+      break-after: page;
       page-break-after: always;
       width: 210mm;
-      height: 297mm;
+      height: 296.5mm;
     }
-    .page:last-of-type { page-break-after: auto; }
+    .page:last-of-type { break-after: auto; page-break-after: auto; }
   }
 </style>
 </head>
@@ -244,7 +253,7 @@
     <div class="meta-badge">
       <strong>Two-Page Executive Brief</strong><br/>
       ChatGPT · Google Gemini · Perplexity<br/>
-      Target Market: India
+      <a href="https://querypulse-ai-ai-search-demand-intelligence-platformgit-rhekh8.streamlit.app/" style="color:#1d6f72;font-weight:700;text-decoration:none;">Live Demo ↗</a> · <a href="https://github.com/shrinivasmattur/QueryPulse-AI-AI-Search-Demand-Intelligence-Platform" style="color:#2b2d42;font-weight:600;text-decoration:none;">GitHub ↗</a>
     </div>
   </div>
 
@@ -317,7 +326,7 @@
   </div>
 
   <div class="footer">
-    <span>AI Query Intelligence — India's AI Search Demand Estimator</span>
+    <span>AI Query Intelligence · Live App: <a href="https://querypulse-ai-ai-search-demand-intelligence-platformgit-rhekh8.streamlit.app/" style="color:#1d6f72;text-decoration:none;">querypulse-ai-ai-search-demand-intelligence-platformgit-rhekh8.streamlit.app</a></span>
     <span>Page 1 of 2</span>
   </div>
 </section>
@@ -331,8 +340,9 @@
       <div class="subtitle">Illustrative Output Verification, Cross-Industry Proof &amp; 16-Week Delivery</div>
     </div>
     <div class="meta-badge">
-      Companion MVP: Streamlit App<br/>
-      <code>estimator.py</code> + <code>app.py</code>
+      <strong>Interactive Live App</strong><br/>
+      <a href="https://querypulse-ai-ai-search-demand-intelligence-platformgit-rhekh8.streamlit.app/" style="color:#1d6f72;font-weight:700;text-decoration:none;">Streamlit Dashboard ↗</a><br/>
+      <a href="https://github.com/shrinivasmattur/QueryPulse-AI-AI-Search-Demand-Intelligence-Platform" style="color:#5b6472;text-decoration:none;">GitHub Source ↗</a>
     </div>
   </div>
 
@@ -412,21 +422,21 @@
   </ul>
 
   <h2>6. Differentiating Features (Why This Stands Out)</h2>
-  <div class="two-col">
-    <ul>
-      <li><strong>Confidence-Aware Scenario Sliders:</strong> Stress-test conservative vs. aggressive AI adoption priors live.</li>
-      <li><strong>AI Search Demand Index (AISDI 0–100):</strong> Composite KPI tracking <em>Volume × Propensity × Momentum</em>.</li>
-      <li><strong>Semantic &amp; Hinglish Expansion:</strong> Captures natural prompts (e.g., <em>"kamar dard ke liye gadda"</em>).</li>
+  <div class="two-col" style="margin-top:2px;">
+    <ul style="margin:2px 0;">
+      <li style="margin-bottom:1.8px;"><strong>Confidence-Aware Scenario Sliders:</strong> Stress-test conservative vs. aggressive AI adoption priors live.</li>
+      <li style="margin-bottom:1.8px;"><strong>AI Search Demand Index (AISDI 0–100):</strong> Composite KPI tracking <em>Volume × Propensity × Momentum</em>.</li>
+      <li style="margin-bottom:1.8px;"><strong>Semantic &amp; Hinglish Expansion:</strong> Captures natural prompts (e.g., <em>"kamar dard ke liye gadda"</em>).</li>
     </ul>
-    <ul>
-      <li><strong>Competitor Share-of-Question Matrix:</strong> Tracks Wakefit vs. Sleepwell, Emma, Sleepyhead &amp; Duroflex.</li>
-      <li><strong>Emerging Question Velocity Radar:</strong> Flags fast-rising Reddit/Trends topics before Keyword Planner updates.</li>
-      <li><strong>Phase 2 Demand × Citation Gap Audit:</strong> Measures true brand mention rate on AI platforms vs. demand.</li>
+    <ul style="margin:2px 0;">
+      <li style="margin-bottom:1.8px;"><strong>Competitor Share-of-Question Matrix:</strong> Tracks Wakefit vs. Sleepwell, Emma, Sleepyhead &amp; Duroflex.</li>
+      <li style="margin-bottom:1.8px;"><strong>Emerging Question Velocity Radar:</strong> Flags fast-rising Reddit/Trends topics before Keyword Planner updates.</li>
+      <li style="margin-bottom:1.8px;"><strong>Phase 2 Demand × Citation Gap Audit:</strong> Measures true brand mention rate on AI platforms vs. demand.</li>
     </ul>
   </div>
 
-  <h2>7. Key Limitations &amp; 16-Week Implementation Roadmap</h2>
-  <table>
+  <h2 style="margin-top:6px;">7. Key Limitations &amp; 16-Week Implementation Roadmap</h2>
+  <table style="margin:3px 0 4px 0;">
     <thead>
       <tr>
         <th style="width:16%;">Phase</th>
@@ -436,16 +446,16 @@
       </tr>
     </thead>
     <tbody>
-      <tr><td><strong>0 · Calibration</strong></td><td>1–2</td><td>Wakefit Google Ads API, Trends/SerpApi, Reddit API + <em>n</em>=500 India buyer survey</td><td>Live proxy feeds &amp; empirical priors</td></tr>
-      <tr><td><strong>1 · MVP Engine</strong></td><td>3–6</td><td>FastAPI pipeline, <code>bge-m3</code> clustering, 6-factor model, Streamlit dashboard</td><td>500 questions scored in &lt;3 min</td></tr>
-      <tr><td><strong>2 · Wakefit V1</strong></td><td>7–10</td><td>Competitor matrix, Emerging Velocity Radar, scenario sliders, PDF/CSV exports</td><td>Weekly SEO / Brand / Growth usage</td></tr>
-      <tr><td><strong>3 · Scale &amp; Audit</strong></td><td>11–16</td><td>React app, Hinglish/Indic expansion, LLM Citation Audit, GA4 AI-referral loop</td><td>Monthly <em>Demand × Citation Gap</em> KPI</td></tr>
+      <tr><td style="padding:3px 6px;"><strong>0 · Calibration</strong></td><td style="padding:3px 6px;">1–2</td><td style="padding:3px 6px;">Wakefit Google Ads API, Trends/SerpApi, Reddit API + <em>n</em>=500 India buyer survey</td><td style="padding:3px 6px;">Live proxy feeds &amp; empirical priors</td></tr>
+      <tr><td style="padding:3px 6px;"><strong>1 · MVP Engine</strong></td><td style="padding:3px 6px;">3–6</td><td style="padding:3px 6px;">FastAPI pipeline, <code>bge-m3</code> clustering, 6-factor model, Streamlit dashboard</td><td style="padding:3px 6px;">500 questions scored in &lt;3 min</td></tr>
+      <tr><td style="padding:3px 6px;"><strong>2 · Wakefit V1</strong></td><td style="padding:3px 6px;">7–10</td><td style="padding:3px 6px;">Competitor matrix, Emerging Velocity Radar, scenario sliders, PDF/CSV exports</td><td style="padding:3px 6px;">Weekly SEO / Brand / Growth usage</td></tr>
+      <tr><td style="padding:3px 6px;"><strong>3 · Scale &amp; Audit</strong></td><td style="padding:3px 6px;">11–16</td><td style="padding:3px 6px;">React app, Hinglish/Indic expansion, LLM Citation Audit, GA4 AI-referral loop</td><td style="padding:3px 6px;">Monthly <em>Demand × Citation Gap</em> KPI</td></tr>
     </tbody>
   </table>
-  <p style="font-size:8pt;color:var(--muted);"><strong>Primary Risks &amp; Mitigations:</strong> No direct AI logs → anchor decisions on relative share &amp; 1σ bands; English proxy bias → multilingual <code>bge-m3</code> + regional Trends in V2; Google Ads bucketing → use Wakefit's active Ads account; revenue proof gap → link GA4 referrals from <code>chatgpt.com</code> / <code>perplexity.ai</code>.</p>
+  <p style="font-size:7.4pt;color:var(--muted);line-height:1.25;margin:2px 0 0 0;"><strong>Primary Risks &amp; Mitigations:</strong> No direct AI logs → anchor decisions on relative share &amp; 1σ bands; English proxy bias → multilingual <code>bge-m3</code> + regional Trends in V2; Google Ads bucketing → use Wakefit's active Ads account; revenue proof gap → link GA4 referrals from <code>chatgpt.com</code> / <code>perplexity.ai</code>.</p>
 
   <div class="footer">
-    <span>Full Technical Report, Math Verification &amp; AI Prompts included in companion submission.</span>
+    <span>Live App: <a href="https://querypulse-ai-ai-search-demand-intelligence-platformgit-rhekh8.streamlit.app/" style="color:#1d6f72;text-decoration:none;">querypulse-ai-ai-search-demand-intelligence-platformgit-rhekh8.streamlit.app</a></span>
     <span>Page 2 of 2</span>
   </div>
 </section>

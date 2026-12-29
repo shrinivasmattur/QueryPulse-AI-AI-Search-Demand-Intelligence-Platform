@@ -1,5 +1,7 @@
 # AI Query Intelligence — India's AI Search Demand Estimator
-**Two-Page Executive Proposal & Assignment Submission for Wakefit**
+**Two-Page Executive Proposal & Assignment Submission for Wakefit**  
+**Live Interactive Dashboard:** https://querypulse-ai-ai-search-demand-intelligence-platformgit-rhekh8.streamlit.app/  
+**GitHub Repository:** https://github.com/shrinivasmattur/QueryPulse-AI-AI-Search-Demand-Intelligence-Platform
 
 > *Note on Data Honesty:* ChatGPT, Google Gemini, and Perplexity do not release internal per-query prompt logs. All estimated query counts below are **illustrative model outputs** demonstrating the estimation engine—explicitly separated from public platform milestones and proxy signals.
 
