@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Query Intelligence — Wakefit Executive Brief</title>
+<style>
+  :root {
+    --brand: #2b2d42;
+    --accent: #e76f51;
+    --accent-soft: #fff4f0;
+    --teal: #1d6f72;
+    --teal-soft: #edf7f7;
+    --text: #1f2937;
+    --muted: #5b6472;
+    --border: #dfe4ea;
+    --bg: #f4f6f9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    line-height: 1.42;
+    font-size: 11.2pt;
+  }
+  .toolbar {
+    max-width: 210mm;
+    margin: 0 auto 14px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--brand);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 10pt;
+  }
+  .toolbar button {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto 20px auto;
+    background: #fff;
+    padding: 15mm 16mm 14mm 16mm;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+    border-radius: 4px;
+    position: relative;
+  }
+  .header-band {
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+  }
+  .kicker {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 7.8pt;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 3px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 18.5pt;
+    color: var(--brand);
+    line-height: 1.15;
+  }
+  .subtitle {
+    margin: 4px 0 0 0;
+    font-size: 9.8pt;
+    color: var(--muted);
+  }
+  .meta-badge {
+    text-align: right;
+    font-size: 8.2pt;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .notice {
+    background: var(--accent-soft);
+    border-left: 3.5px solid var(--accent);
+    padding: 7px 11px;
+    font-size: 8.7pt;
+    border-radius: 0 4px 4px 0;
+    margin-bottom: 12px;
+  }
+  h2 {
+    font-size: 11.8pt;
+    color: var(--brand);
+    margin: 13px 0 6px 0;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 3px;
+  }
+  p { margin: 0 0 6px 0; font-size: 9.2pt; }
+  ul { margin: 4px 0 8px 0; padding-left: 17px; font-size: 9.1pt; }
+  li { margin-bottom: 3px; }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 10px 0 12px 0;
+  }
+  .kpi {
+    background: var(--teal-soft);
+    border: 1px solid #cce3e4;
+    border-radius: 6px;
+    padding: 8px 9px;
+  }
+  .kpi .num { font-size: 13.5pt; font-weight: 800; color: var(--teal); line-height: 1.1; }
+  .kpi .lbl { font-size: 7.4pt; color: var(--muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .arch-flow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin: 8px 0 10px 0;
+  }
+  .arch-box {
+    flex: 1;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--brand);
+    border-radius: 5px;
+    padding: 6px 7px;
+    text-align: center;
+    font-size: 7.9pt;
+    background: #fafbfc;
+  }
+  .arch-box strong { display: block; color: var(--brand); margin-bottom: 2px; font-size: 8pt; }
+  .arch-arrow { font-weight: 700; color: var(--accent); font-size: 11pt; }
+  .formula-box {
+    background: #f8f9fb;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 9px 12px;
+    text-align: center;
+    font-family: "Cambria Math", Georgia, serif;
+    font-size: 11.2pt;
+    color: var(--brand);
+    margin: 7px 0 9px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 9px 0;
+    font-size: 8.3pt;
+  }
+  th {
+    background: var(--brand);
+    color: #fff;
+    text-align: left;
+    padding: 5.5px 7px;
+    font-weight: 600;
+  }
+  td {
+    border-bottom: 1px solid var(--border);
+    padding: 5px 7px;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #f9fafb; }
+  tr.total-row td {
+    background: #eef2f6;
+    font-weight: 700;
+    border-top: 1.5px solid var(--brand);
+  }
+  .num-col { text-align: right; white-space: nowrap; }
+  .bar-wrap { display: flex; align-items: center; gap: 6px; }
+  .bar { height: 10px; background: var(--accent); border-radius: 3px; }
+  .bar.teal { background: var(--teal); }
+  .pill {
+    display: inline-block;
+    padding: 1.5px 6px;
+    border-radius: 10px;
+    font-size: 7.4pt;
+    font-weight: 600;
+  }
+  .pill-high { background: #e3f5ec; color: #176b3a; }
+  .pill-mh { background: #e8f1fa; color: #1a5490; }
+  .pill-med { background: #fff3db; color: #8a5a00; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 6px; }
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 10px;
+    background: #fbfcfd;
+  }
+  .card h3 { margin: 0 0 4px 0; font-size: 9.2pt; color: var(--brand); }
+  .footer {
+    position: absolute;
+    bottom: 9mm;
+    left: 16mm;
+    right: 16mm;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.5pt;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 4px;
+  }
+  @media print {
+    body { padding: 0; background: #fff; }
+    .toolbar { display: none; }
+    .page {
+      margin: 0;
+      box-shadow: none;
+      border-radius: 0;
+      page-break-after: always;
+      width: 210mm;
+      height: 297mm;
+    }
+    .page:last-of-type { page-break-after: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <span><strong>Print Tip:</strong> Choose Destination → <em>Save as PDF</em>, Paper → <em>A4</em>, Margins → <em>None</em>, Background graphics → <em>ON</em>.</span>
+  <button onclick="window.print()">Print / Save as PDF</button>
+</div>
+
+<!-- ==================== PAGE 1 ==================== -->
+<section class="page">
+  <div class="header-band">
+    <div>
+      <div class="kicker">Wakefit Product &amp; Analytics Assignment</div>
+      <h1>AI Query Intelligence</h1>
+      <div class="subtitle">India's AI Search Demand Estimator — Architecture, Methodology &amp; Strategic Insights</div>
+    </div>
+    <div class="meta-badge">
+      <strong>Two-Page Executive Brief</strong><br/>
+      ChatGPT · Google Gemini · Perplexity<br/>
+      Target Market: India
+    </div>
+  </div>
+
+  <div class="notice">
+    <strong>Epistemic Transparency:</strong> OpenAI, Google, and Perplexity do not release internal per-query logs. All estimated monthly query counts in this brief are <strong>illustrative model outputs</strong> demonstrating the estimation framework—never claimed as direct private platform counts. Public adoption milestones are cited separately from modeled assumptions.
+  </div>
+
+  <h2>1. Executive Summary &amp; Problem Framing</h2>
+  <p>Wakefit wants to estimate how many Indian shoppers ask ChatGPT, Google Gemini, and Perplexity four core mattress questions every month—and generalize that capability to <strong>any future question set</strong> across industries. Rather than counting exact-match keywords, our system measures <strong>Deduplicated Monthly AI Query-Intent Demand (India)</strong>: unique monthly user question-intent sessions mapped semantically to canonical clusters.</p>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="num">100M</div><div class="lbl">ChatGPT India WAU (Official*)</div></div>
+    <div class="kpi"><div class="num">13M+</div><div class="lbl">Jio→Google AI Pro Users*</div></div>
+    <div class="kpi"><div class="num">10–22%</div><div class="lbl">Perplexity India Web Share*</div></div>
+    <div class="kpi"><div class="num">0 Private</div><div class="lbl">Per-Query AI Logs Public</div></div>
+  </div>
+  <p style="font-size:7.6pt;color:var(--muted);margin-top:-7px;margin-bottom:7px;">*Published 2025–2026 macro disclosures/analytics (OpenAI, Reliance Jio/Google, Airtel/Perplexity third-party traffic). None disclose mattress-level prompt counts.</p>
+
+  <ul>
+    <li><strong>Why Google Search Volume Alone Fails:</strong> Raw keyword data misses conversational 15–30 word prompts, undercounts symptom/long-tail phrasing, double-counts synonyms, and ignores <em>intent shift</em>—comparison (<em>Wakefit vs. Sleepwell</em>) and diagnostic (<em>back pain</em>) questions migrate to AI chatbots faster than generic head terms because users want synthesized trade-offs, not 10 blue links.</li>
+    <li><strong>Our Approach (Anchor-and-Adjust Triangulation):</strong> Anchor clusters in India Google Keyword Planner volume, expand semantically via Autocomplete/PAA/Reddit, convert via explicit adoption &amp; intent-propensity factors, deduplicate multi-platform overlap, and report <strong>uncertainty-bounded ranges + relative share</strong>.</li>
+  </ul>
+
+  <h2>2. System Architecture &amp; Technology Stack</h2>
+  <div class="arch-flow">
+    <div class="arch-box"><strong>1. Ingest</strong>CSV, API or UI<br/>(Any Industry)</div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-box"><strong>2. Embed &amp; Cluster</strong><code>bge-m3</code> Vectors<br/>Cosine Grouping</div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-box"><strong>3. Intent Tag</strong>Zero-Shot LLM<br/>JSON Schema</div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-box"><strong>4. Proxy Signals</strong>Ads API, Trends,<br/>PAA &amp; Reddit</div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-box"><strong>5. 6-Factor Model</strong>Est., Share, AISDI<br/>&amp; 1σ Confidence</div>
+  </div>
+  <p><strong>Production Stack:</strong> Python 3.12 · FastAPI · <code>BAAI/bge-m3</code> (multilingual EN/Hinglish/Indic embeddings) · Agglomerative Clustering (no fixed <em>k</em>) · Structured LLM JSON (Gemini / GPT-4o-mini) · Google Ads API (<code>KeywordPlanHistoricalMetricsService</code>) · Google Trends / SerpApi · Reddit API · PostgreSQL + <code>pgvector</code> · Streamlit MVP → React/Next.js dashboard.</p>
+
+  <h2>3. Mathematical Framework (6-Factor Multiplicative Estimator)</h2>
+  <div class="formula-box">
+    Q̂<sub>i,t</sub> &nbsp;=&nbsp; (V<sub>trad,i,t</sub> × M<sub>exp,i</sub>) × R<sub>geo,i</sub> × A<sub>ai,t</sub> × P<sub>intent,i</sub> × C<sub>dedup,i</sub>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:12%;">Factor</th>
+        <th style="width:36%;">Definition</th>
+        <th style="width:36%;">Live Calibration Source</th>
+        <th style="width:16%;">Illustrative Prior</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>V<sub>trad</sub></strong></td><td>India monthly traditional search volume (seed keywords)</td><td>Google Ads API (<code>geo=2356</code> India)</td><td>Category-specific</td></tr>
+      <tr><td><strong>M<sub>exp</sub></strong></td><td>Semantic expansion multiplier (full cluster ÷ seed)</td><td>Autocomplete, PAA &amp; deduped keyword variants</td><td>1.45× – 2.30×</td></tr>
+      <tr><td><strong>R<sub>geo</sub></strong></td><td>Share of signal originating in India</td><td><code>1.00</code> when Google Ads is India-filtered</td><td>1.00</td></tr>
+      <tr><td><strong>A<sub>ai</sub></strong></td><td>Macro AI-to-search substitution ratio (assumption)</td><td>Quarterly India buyer survey (<em>n</em> ≥ 500) + WAU anchor</td><td>0.22</td></tr>
+      <tr><td><strong>P<sub>intent</sub></strong></td><td>Intent-specific AI chatbot propensity vs. SERP</td><td>Survey rating + comparison/constraint features</td><td>1.25× – 1.65×</td></tr>
+      <tr><td><strong>C<sub>dedup</sub></strong></td><td>Multi-platform &amp; multi-turn deduplication factor</td><td>Survey overlap: <em>C</em> ≈ 1 / mean apps used</td><td>0.85</td></tr>
+    </tbody>
+  </table>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Exact Cancellation Property (Why Relative Metrics Win)</h3>
+      <p>Any uniform macro assumption (A<sub>ai</sub>, R<sub>geo</sub>, C<sub>dedup</sub>) <strong>cancels out completely</strong> in Relative Demand Score (0–100) and % Share. Strategic rankings stay accurate even if true India-wide A<sub>ai</sub> shifts from 22% to 14%.</p>
+    </div>
+    <div class="card">
+      <h3>Analytical Uncertainty Propagation</h3>
+      <p>Errors propagate in quadrature: <strong>σ<sub>total</sub> = √(σ<sub>V</sub>² + σ<sub>M</sub>² + σ<sub>A</sub>² + σ<sub>P</sub>² + σ<sub>C</sub>²)</strong>. Outputs report 1σ (~68%) bands and deterministic tiers: High (≤31%), Med-High (≤34%), Medium (≤38%), Low (&gt;38%).</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>AI Query Intelligence — India's AI Search Demand Estimator</span>
+    <span>Page 1 of 2</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 2 ==================== -->
+<section class="page">
+  <div class="header-band">
+    <div>
+      <div class="kicker">Wakefit Results, Differentiation &amp; Roadmap</div>
+      <h1>Findings &amp; Execution Plan</h1>
+      <div class="subtitle">Illustrative Output Verification, Cross-Industry Proof &amp; 16-Week Delivery</div>
+    </div>
+    <div class="meta-badge">
+      Companion MVP: Streamlit App<br/>
+      <code>estimator.py</code> + <code>app.py</code>
+    </div>
+  </div>
+
+  <h2>4. Four Wakefit Questions — Modeled Output <em>(Illustrative Demonstration Only)</em></h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:27%;">Wakefit Question</th>
+        <th style="width:17%;">Search Intent</th>
+        <th class="num-col" style="width:21%;">Est. Monthly AI Demand<br/><span style="font-weight:400;">(1σ Range)</span></th>
+        <th class="num-col" style="width:11%;">Rel. Score</th>
+        <th class="num-col" style="width:9%;">% Share</th>
+        <th style="width:15%;">Confidence</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Q1. Best mattress in India?</strong></td>
+        <td>Broad Discovery</td>
+        <td class="num-col"><strong>58,379</strong><br/><span style="color:var(--muted);font-size:7.6pt;">40,573 – 76,185</span></td>
+        <td class="num-col"><strong>100.0</strong></td>
+        <td class="num-col">43.4%</td>
+        <td><span class="pill pill-high">High (±30.5%)</span></td>
+      </tr>
+      <tr>
+        <td><strong>Q2. Good for back pain?</strong></td>
+        <td>Problem / Health</td>
+        <td class="num-col"><strong>49,480</strong><br/><span style="color:var(--muted);font-size:7.6pt;">33,350 – 65,610</span></td>
+        <td class="num-col"><strong>84.8</strong></td>
+        <td class="num-col">36.8%</td>
+        <td><span class="pill pill-mh">Med-High (±32.6%)</span></td>
+      </tr>
+      <tr>
+        <td><strong>Q3. Wakefit vs. Sleepwell?</strong></td>
+        <td>Brand Comparison</td>
+        <td class="num-col"><strong>9,246</strong><br/><span style="color:var(--muted);font-size:7.6pt;">5,862 – 12,630</span></td>
+        <td class="num-col"><strong>15.8</strong></td>
+        <td class="num-col">6.9%</td>
+        <td><span class="pill pill-med">Medium (±36.6%)</span></td>
+      </tr>
+      <tr>
+        <td><strong>Q4. Mattress under ₹20,000?</strong></td>
+        <td>Budget Purchase</td>
+        <td class="num-col"><strong>17,381</strong><br/><span style="color:var(--muted);font-size:7.6pt;">12,080 – 22,682</span></td>
+        <td class="num-col"><strong>29.8</strong></td>
+        <td class="num-col">12.9%</td>
+        <td><span class="pill pill-high">High (±30.5%)</span></td>
+      </tr>
+      <tr class="total-row">
+        <td colspan="2">Total (4 Wakefit Clusters — conservative sum)</td>
+        <td class="num-col">134,486<br/><span style="font-weight:400;font-size:7.6pt;">91,865 – 177,107</span></td>
+        <td class="num-col">—</td>
+        <td class="num-col">100.0%</td>
+        <td>—</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="font-size:8.3pt;margin-bottom:8px;"><strong>Worked Example (Q1):</strong> 135,000 (V<sub>trad</sub>) × 1.85 (M<sub>exp</sub>) × 1.00 (R<sub>geo</sub>) × 0.22 (A<sub>ai</sub>) × 1.25 (P<sub>intent</sub>) × 0.85 (C<sub>dedup</sub>) = <strong>58,379</strong>. Illustrative platform split (50% ChatGPT / 35% Gemini / 15% Perplexity): Q1 → 29,190 / 20,433 / 8,756.</p>
+
+  <div class="card" style="margin-bottom:9px;">
+    <h3>Relative Demand Visual &amp; Visual Proof of Intent Uplift</h3>
+    <table style="margin:3px 0 0 0;border:none;font-size:8pt;">
+      <tr><td style="width:28%;border:none;padding:2.5px 0;"><strong>Q1: Best mattress</strong></td><td style="border:none;padding:2.5px 0;"><div class="bar-wrap"><div class="bar" style="width:82%;"></div><span>100.0 (43.4%)</span></div></td></tr>
+      <tr><td style="border:none;padding:2.5px 0;"><strong>Q2: Back pain</strong></td><td style="border:none;padding:2.5px 0;"><div class="bar-wrap"><div class="bar teal" style="width:69.5%;"></div><span>84.8 (36.8%) — closes gap from Google!</span></div></td></tr>
+      <tr><td style="border:none;padding:2.5px 0;"><strong>Q4: Under ₹20,000</strong></td><td style="border:none;padding:2.5px 0;"><div class="bar-wrap"><div class="bar" style="width:24.4%;"></div><span>29.8 (12.9%)</span></div></td></tr>
+      <tr><td style="border:none;padding:2.5px 0;"><strong>Q3: Wakefit vs. Sleepwell</strong></td><td style="border:none;padding:2.5px 0;"><div class="bar-wrap"><div class="bar teal" style="width:13%;"></div><span>15.8 (6.9%) — highest intent!</span></div></td></tr>
+    </table>
+  </div>
+
+  <h2>5. Strategic Actions for Wakefit &amp; Zero-Retuning Generalization</h2>
+  <ul>
+    <li><strong>Win Q2 ("Back Pain") via Generative Engine Optimization (GEO):</strong> Semantic expansion (2.10×) + AI propensity (1.40×) push Q2 to <strong>84.8% of Q1</strong>. Publish clinically grounded spinal-alignment specs and third-party lab results so LLMs cite Wakefit as the authoritative answer.</li>
+    <li><strong>Capture Bottom-Funnel Q3 ("Wakefit vs. Sleepwell"):</strong> Only 6.9% of volume, yet highest AI propensity (1.55×) and conversion intent. Build transparent side-by-side comparison tables (foam density, warranty, trial, price/sq. ft.) optimized for LLM extraction.</li>
+    <li><strong>Structure Q4 ("Under ₹20,000") Catalog Pages:</strong> Add complete <code>Product</code> / <code>Offer</code> / <code>AggregateRating</code> schema so Perplexity, Gemini, and ChatGPT Search pull live pricing and stock.</li>
+    <li><strong>Cross-Industry Generalization Verified:</strong> Running the identical pipeline unchanged on 5 unrelated queries (<em>smartphones &lt;₹30k, student laptops, mutual funds, EV scooters, insurance</em>) automatically yields scaled estimates and widens confidence to <strong>±39.8% (Low)</strong> on ambiguous advisory prompts like <em>"Which insurance policy should I buy?"</em></li>
+  </ul>
+
+  <h2>6. Differentiating Features (Why This Stands Out)</h2>
+  <div class="two-col">
+    <ul>
+      <li><strong>Confidence-Aware Scenario Sliders:</strong> Stress-test conservative vs. aggressive AI adoption priors live.</li>
+      <li><strong>AI Search Demand Index (AISDI 0–100):</strong> Composite KPI tracking <em>Volume × Propensity × Momentum</em>.</li>
+      <li><strong>Semantic &amp; Hinglish Expansion:</strong> Captures natural prompts (e.g., <em>"kamar dard ke liye gadda"</em>).</li>
+    </ul>
+    <ul>
+      <li><strong>Competitor Share-of-Question Matrix:</strong> Tracks Wakefit vs. Sleepwell, Emma, Sleepyhead &amp; Duroflex.</li>
+      <li><strong>Emerging Question Velocity Radar:</strong> Flags fast-rising Reddit/Trends topics before Keyword Planner updates.</li>
+      <li><strong>Phase 2 Demand × Citation Gap Audit:</strong> Measures true brand mention rate on AI platforms vs. demand.</li>
+    </ul>
+  </div>
+
+  <h2>7. Key Limitations &amp; 16-Week Implementation Roadmap</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:16%;">Phase</th>
+        <th style="width:11%;">Weeks</th>
+        <th style="width:45%;">Core Deliverables</th>
+        <th style="width:28%;">Success Metric</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>0 · Calibration</strong></td><td>1–2</td><td>Wakefit Google Ads API, Trends/SerpApi, Reddit API + <em>n</em>=500 India buyer survey</td><td>Live proxy feeds &amp; empirical priors</td></tr>
+      <tr><td><strong>1 · MVP Engine</strong></td><td>3–6</td><td>FastAPI pipeline, <code>bge-m3</code> clustering, 6-factor model, Streamlit dashboard</td><td>500 questions scored in &lt;3 min</td></tr>
+      <tr><td><strong>2 · Wakefit V1</strong></td><td>7–10</td><td>Competitor matrix, Emerging Velocity Radar, scenario sliders, PDF/CSV exports</td><td>Weekly SEO / Brand / Growth usage</td></tr>
+      <tr><td><strong>3 · Scale &amp; Audit</strong></td><td>11–16</td><td>React app, Hinglish/Indic expansion, LLM Citation Audit, GA4 AI-referral loop</td><td>Monthly <em>Demand × Citation Gap</em> KPI</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:8pt;color:var(--muted);"><strong>Primary Risks &amp; Mitigations:</strong> No direct AI logs → anchor decisions on relative share &amp; 1σ bands; English proxy bias → multilingual <code>bge-m3</code> + regional Trends in V2; Google Ads bucketing → use Wakefit's active Ads account; revenue proof gap → link GA4 referrals from <code>chatgpt.com</code> / <code>perplexity.ai</code>.</p>
+
+  <div class="footer">
+    <span>Full Technical Report, Math Verification &amp; AI Prompts included in companion submission.</span>
+    <span>Page 2 of 2</span>
+  </div>
+</section>
+
+</body>
+</html>
